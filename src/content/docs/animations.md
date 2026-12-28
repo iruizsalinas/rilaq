@@ -51,11 +51,11 @@ Only the gun moves. Recoil of the whole weapon, hands, camera, sound and effects
 
 ## Visible rounds
 
-Guns with rounds you can see in the magazine have `ammo_count`. Don't play it. Jump to the time **rounds / 120** and stop there: ten rounds are at 10 / 120 = 0.083 seconds.
+Guns with rounds you can see in the magazine have `ammo_count`. Don't play it. Jump to the time **rounds / 120** and stop there: ten rounds are at 10 / 120 = 0.083 seconds. In three.js, use `Math.fround(rounds / 120)`, or it can show one round too few.
 
 It moves only the rounds and the follower below them, so you can put it on top of any other animation.
 
-In a closed magazine only the top rounds are modeled, so those guns look the same until the last few.
+Some closed magazines have only the top rounds modeled, so those guns look the same until the last few.
 
 If the number is slightly wrong, your engine imported the animation at a lower frame rate. Import it at 120 frames per second.
 
