@@ -76,8 +76,8 @@
   padding: 9px 18px 9px 0;
   border-bottom: 1px solid var(--line);
 }
-/* A column is as wide as its longest name. */
-.prose td code {
+/* The first column is as wide as its longest name. */
+.prose td:first-child code {
   overflow-wrap: break-word;
 }
 @media (max-width: 760px) {
