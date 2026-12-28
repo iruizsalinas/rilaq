@@ -135,6 +135,24 @@ test('a frame spanning the end of a turn only advances the clip by the time left
 
 const preview = new URL('../public/previews/p90/v1.glb', import.meta.url);
 
+test('pressing Fire twice lets the magazine finish sliding into place', async () => {
+  const gun = readGun((await readFile(preview)).buffer);
+  const magazine = gun.nodes.find(node => node.name === 'magazine');
+  const player = createPlayer(gun, () => {});
+  const seated = magazine.translation.slice();
+  player.play('magazine_out');
+  while (player.update(0.1));
+  player.play('fire');
+  player.update(0.3);
+  const halfway = magazine.translation.slice();
+  assert.notDeepEqual(halfway, seated);
+  player.play('fire');
+  player.update(0);
+  assert.deepEqual(magazine.translation, halfway);
+  player.update(0.4);
+  assert.deepEqual(magazine.translation, seated);
+});
+
 test('restarting the round count during a glide seats the magazine', async () => {
   const gun = readGun((await readFile(preview)).buffer);
   const magazine = gun.nodes.find(node => node.name === 'magazine');

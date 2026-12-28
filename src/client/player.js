@@ -32,11 +32,13 @@ export function createPlayer({ nodes, animations }, onEnd) {
 
   function play(name, delay = 0) {
     const rapid = playing && name === clip.name && name.startsWith('fire');
+    wait = delay;
+    // The first shot still waits for its parts to come into place.
+    if (rapid && glide) return;
     const before = rapid ? null : capturePose(nodes);
     start(name);
     const limit = name === 'idle' ? IDLE_SECONDS : Infinity;
     glide = rapid ? null : createGlide(before, capturePose(nodes), limit);
-    wait = delay;
     playing = true;
   }
 
