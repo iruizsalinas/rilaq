@@ -20,7 +20,7 @@ const wordsIn = text =>
 const endings = new Map(
   [...grid.children].map(gun => {
     // Both the singular caption and the plural filter match the start of the plural.
-    const words = wordsIn(`${gun.dataset.title} ${gun.dataset.category}s`);
+    const words = wordsIn(`${gun.id} ${gun.dataset.title} ${gun.dataset.category}s`);
     return [gun, words.map((_, i) => words.slice(i).join(''))];
   }),
 );
