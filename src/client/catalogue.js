@@ -59,8 +59,10 @@ filters.addEventListener('click', e => {
   update();
   save();
 });
-input.addEventListener('input', () => update());
-input.addEventListener('change', save);
+input.addEventListener('input', () => {
+  update();
+  save();
+});
 
 // Back can rebuild the page instead of bringing the old one back.
 // Saving on pagehide is too late: WebKit can then change the entry of the next page.
