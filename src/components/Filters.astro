@@ -1,0 +1,88 @@
+---
+import { categories, guns } from '../lib/guns.js';
+
+const count = type => guns.filter(gun => gun.category === type).length;
+const filters = [
+  { type: 'all', label: 'All', count: guns.length },
+  ...Object.entries(categories).map(([type, label]) => ({ type, label, count: count(type) })),
+];
+---
+
+<div class="filters" role="group" aria-label="Gun type">
+  {filters.map(({ type, label, count }) => (
+    <button data-type={type} aria-pressed={type === 'all' ? 'true' : 'false'}>
+      <span>{label}</span>
+      <sup>{count}</sup>
+    </button>
+  ))}
+</div>
+
+<style>
+  .filters {
+    display: flex;
+    align-items: center;
+    gap: clamp(22px, 2.5vw, 50px);
+  }
+  button {
+    min-height: 44px;
+    font-weight: 620;
+    font-size: 17px;
+    color: var(--mute);
+  }
+  button:is(:hover, [aria-pressed='true']) {
+    color: var(--ink);
+  }
+  sup {
+    /* Keeps its line from pushing the names down. */
+    line-height: 0;
+    font-weight: 530;
+    margin-left: 4px;
+    font-size: 0.68em;
+  }
+  span {
+    display: inline-block;
+    position: relative;
+  }
+  [aria-pressed='true'] span::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 -3px;
+    border-bottom: 2px solid var(--signal);
+    transform-origin: left;
+  }
+
+  @media (scripting: none) {
+    .filters {
+      display: none;
+    }
+  }
+  @media (min-width: 1900px) {
+    button {
+      font-size: 21px;
+    }
+  }
+  @media (max-width: 900px) {
+    .filters {
+      gap: 16px;
+    }
+    button {
+      font-size: 15px;
+    }
+  }
+  @media (max-width: 760px) {
+    .filters {
+      gap: 0;
+      justify-content: space-between;
+    }
+  }
+  @media (max-width: 380px) {
+    sup {
+      display: none;
+    }
+    /* The shortest name, still easy to tap. */
+    button:first-child {
+      padding: 0 6px;
+      margin: 0 -6px;
+    }
+  }
+</style>

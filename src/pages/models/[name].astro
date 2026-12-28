@@ -1,0 +1,97 @@
+---
+import Page from '../../layouts/Page.astro';
+import Gun from '../../components/Gun.astro';
+import Info from '../../components/Info.astro';
+import Landing from '../../components/Landing.astro';
+import Neighbours from '../../components/Neighbours.astro';
+import Stage from '../../components/Stage.astro';
+import { categories, guns, similar } from '../../lib/guns.js';
+
+export function getStaticPaths() {
+  return guns.map((gun, i) => ({
+    params: { name: gun.name },
+    props: { gun, previous: guns.at(i - 1), next: guns[(i + 1) % guns.length] },
+  }));
+}
+
+const { gun, previous, next } = Astro.props;
+const { name, title, category, clips } = gun;
+// "Similar rifles", but "Similar SMGs".
+const kind = categories[category].replace(/^[A-Z](?=[a-z])/, letter => letter.toLowerCase());
+---
+
+<Page
+  title={`${title} 3D model`}
+  description={`Free ${title} model with ${clips.length} animations and 4K textures in one GLB file. Use it in personal and commercial games.`}
+  gun={gun}
+>
+  <link slot="head" rel="expect" href="#picture" blocking="render" />
+  <script slot="head" is:inline define:vars={{ name }}>
+    // Before the first paint: a gun that has just flown here does not fade in.
+    try {
+      if (sessionStorage.landed === name) document.documentElement.classList.add('landed');
+      delete sessionStorage.landed;
+    } catch {}
+  </script>
+  <Neighbours slot="side" previous={previous} next={next} />
+  <main>
+    <div class="top">
+      <Stage gun={gun} />
+      <Info gun={gun} />
+    </div>
+    <section class="similar">
+      <h2>Similar {kind}</h2>
+      <div class="row">
+        {similar(gun).map(other => (
+          <Gun gun={other} eager />
+        ))}
+      </div>
+    </section>
+  </main>
+  <Landing />
+  <script>
+    import '../../client/model.js';
+  </script>
+</Page>
+
+<style>
+  main {
+    overflow-x: clip;
+  }
+  .similar {
+    padding: 14px var(--gutter) 6vw;
+  }
+  h2 {
+    font-size: clamp(20px, 1.5vw, 34px);
+    font-weight: 680;
+    letter-spacing: -0.04em;
+  }
+  .row {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 40px 2.7vw;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 900px) {
+    .row {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11vw 4vw;
+    }
+    .row > :global(:nth-child(5)) {
+      display: none;
+    }
+  }
+
+  /* The rest of the page comes in around the gun, which is already in its place after a flight. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(:is(.side, .info, .status, .similar, html:not(.landed) .stage .picture)) {
+      animation: appear 0.32s backwards;
+    }
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+</style>

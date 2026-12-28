@@ -1,0 +1,69 @@
+/* The place of the large gun, on its page and in the empty layout that a clicked gun flies to. */
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(280px, 23vw, 580px);
+  column-gap: 2.5vw;
+  padding-right: var(--gutter);
+}
+/* The rest of the height shows the similar guns, their names stay just below the window. */
+.view {
+  position: sticky;
+  top: 0;
+  height: max(400px, 104.5svh - var(--head) - 88px - 9.6vw);
+  display: flex;
+  flex-direction: column;
+}
+.stage {
+  flex: 1;
+  position: relative;
+}
+/* A flexible box has no height yet when cqh is worked out, so the container is one with fixed edges. */
+.scene {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+.picture {
+  position: absolute;
+  width: min(102cqw, 94cqh * var(--ratio));
+  /* Keep the bottom of a tall gun clear of the prompt on short screens. */
+  max-width: calc((100cqh - 48px) * var(--ratio));
+  aspect-ratio: var(--ratio);
+  left: 53%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 900px) {
+  .top {
+    display: block;
+    padding-right: 0;
+  }
+  .view {
+    position: relative;
+    height: clamp(300px, 48svh, 560px);
+    /* A drag on the canvas turns the model. Leave room to scroll beside it in landscape. */
+    max-height: max(150px, 100svh - var(--head));
+  }
+  .picture {
+    width: min(96cqw, 90cqh * var(--ratio));
+  }
+}
+
+/* With var(), an unknown unit invalidates the width after the cascade. */
+@supports not ((width: 1cqw) and (height: 1svh)) {
+  .view {
+    --height: min(clamp(300px, 48vh, 560px), max(150px, 100vh - var(--head)));
+    height: var(--height);
+    max-height: none;
+  }
+  .picture {
+    width: min(94%, (var(--height) - 48px) * var(--ratio));
+  }
+  .picture canvas {
+    width: 110%;
+    height: var(--height);
+    left: -5%;
+    top: calc(50% - var(--height) / 2);
+  }
+}

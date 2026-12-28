@@ -1,0 +1,39 @@
+---
+import { getDocs } from '../lib/docs.js';
+
+const groups = Map.groupBy(await getDocs(), page => page.data.group);
+const here = Astro.url.pathname.replace(/\/$/, '');
+---
+
+{[...groups].map(([group, pages]) => (
+  <div>
+    <strong>{group}</strong>
+    {pages.map(({ path, data }) => (
+      <a href={path} aria-current={path === here ? 'page' : undefined}>
+        {data.label}
+      </a>
+    ))}
+  </div>
+))}
+
+<style>
+  strong,
+  a {
+    display: block;
+    padding: 5px 0;
+  }
+  strong {
+    font-weight: 680;
+  }
+  a {
+    color: var(--mute);
+    transition: color 0.2s;
+  }
+  a:is(:hover, [aria-current]) {
+    color: var(--ink);
+  }
+  a[aria-current] {
+    text-decoration: underline 2px var(--signal);
+    text-underline-offset: 6px;
+  }
+</style>

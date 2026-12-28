@@ -1,0 +1,16 @@
+---
+const { back } = Astro.props;
+---
+
+<svg
+  width="26"
+  height="18"
+  viewBox="0 0 26 18"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.6"
+  style={back && 'transform:rotate(180deg)'}
+  aria-hidden="true"
+>
+  <path d="M1 9h23m-7-7 7 7-7 7" />
+</svg>

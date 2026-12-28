@@ -1,0 +1,108 @@
+---
+import { render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import Gun from '../components/Gun.astro';
+import Landing from '../components/Landing.astro';
+import { getReleases } from '../lib/releases.js';
+
+const releases = await Promise.all(
+  (await getReleases()).map(async release => ({ ...release, ...(await render(release)) })),
+);
+const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
+---
+
+<Page title="Changelog" description="New gun models and updates to the catalog.">
+  <main>
+    <h1>Changelog</h1>
+    {releases.map(({ Content, data, guns }, i) => (
+      <article>
+        <div class="head">
+          <h2 class="title">{data.title}</h2>
+          <time datetime={data.date.toISOString().slice(0, 10)}>{format.format(data.date)}</time>
+        </div>
+        <Content />
+        <div class="models">
+          {guns.map(gun => (
+            <Gun gun={gun} eager={i === 0}>
+              {gun.short}
+            </Gun>
+          ))}
+        </div>
+      </article>
+    ))}
+  </main>
+  <Landing />
+  <script>
+    import '../client/flight.js';
+  </script>
+</Page>
+
+<style>
+  main {
+    margin: clamp(30px, 4vw, 90px) 0 8vw;
+    padding: 0 var(--gutter);
+    overflow-x: clip;
+    font-size: 16px;
+  }
+  /* The menu already shows the page's name; this one is for screen readers and search engines. */
+  h1 {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  article + article {
+    margin-top: 6vw;
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 1em;
+    margin-bottom: 0.7em;
+  }
+  article :global(p) {
+    line-height: 1.55;
+  }
+  time {
+    color: var(--mute);
+  }
+  .models {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 2.6vw 2vw;
+    margin-top: 3vw;
+  }
+  .models :global(.caption) {
+    margin-top: 6px;
+    font-size: 0.84em;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .models :global(.gun:hover .caption) {
+    color: var(--ink);
+  }
+
+  @media (min-width: 1900px) {
+    main {
+      font-size: 19px;
+    }
+  }
+  @media (max-width: 1120px) {
+    .models {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 760px) {
+    main {
+      font-size: 15px;
+      margin-top: 18px;
+    }
+    article + article {
+      margin-top: 60px;
+    }
+    .models {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px 14px;
+      margin-top: 24px;
+    }
+  }
+</style>

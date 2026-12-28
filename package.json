@@ -1,0 +1,20 @@
+{
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler dev",
+    "deploy": "astro build && wrangler deploy",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "astro": "7.5.2"
+  },
+  "devDependencies": {
+    "wrangler": "4.176.1"
+  }
+}

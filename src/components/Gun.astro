@@ -1,0 +1,71 @@
+---
+import { categories } from '../lib/guns.js';
+import { gunPage } from '../lib/urls.js';
+import GunPicture from './GunPicture.astro';
+
+const { gun, eager, class: className, ...rest } = Astro.props;
+const { name, short, category } = gun;
+---
+
+<a class:list={['gun', className]} href={gunPage(name)} {...rest}>
+  <GunPicture gun={gun} eager={eager} />
+  <div class="caption">
+    <slot>
+      <strong>{short}</strong>
+      {categories[category].slice(0, -1)}
+    </slot>
+  </div>
+</a>
+
+<style>
+  .gun {
+    text-align: center;
+  }
+  .flying:focus-visible {
+    outline: none;
+  }
+  /*
+    The pictures have the colour of the page around the gun: it must not cover the guns they pass.
+    The blend belongs to the element that moves: WebKit cuts a picture that leaves a blended one.
+  */
+  .moving,
+  .flying :global(.frame) {
+    mix-blend-mode: darken;
+  }
+  .flying :global(.slot) {
+    z-index: auto;
+  }
+  .flying :global(.frame) {
+    z-index: 1;
+    will-change: transform;
+  }
+  .caption {
+    color: var(--mute);
+    font-size: clamp(13px, 0.75vw, 16px);
+    margin-top: clamp(14px, 1.4vw, 34px);
+  }
+  .caption strong {
+    display: block;
+    font-size: clamp(17px, 1.2vw, 24px);
+    color: var(--ink);
+    font-weight: 690;
+    letter-spacing: -0.03em;
+  }
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .gun:not(.flying) :global(img) {
+      transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+    .gun:not(.flying):is(:hover, :focus-visible) :global(img) {
+      transform: scale(1.05);
+    }
+  }
+  @media (max-width: 760px) {
+    .caption {
+      font-size: 12px;
+    }
+    .caption strong {
+      font-size: 15px;
+    }
+  }
+</style>

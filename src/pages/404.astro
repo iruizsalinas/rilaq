@@ -1,0 +1,40 @@
+---
+import Page from '../layouts/Page.astro';
+---
+
+<Page path={null} title="Page not found" description="There is nothing at this address.">
+  <main>
+    <h1 class="title">Page not found</h1>
+    <p>There is nothing at this address.</p>
+    <a href="/models">See all models</a>
+  </main>
+</Page>
+
+<style>
+  main {
+    min-height: calc(100svh - var(--head));
+    /* The middle of the window, not of the space below the header. */
+    padding: 0 var(--gutter) var(--head);
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 14px;
+    text-align: center;
+    font-size: 16px;
+  }
+  p {
+    color: var(--mute);
+  }
+  main a {
+    padding: 8px 0;
+    font-weight: 620;
+    text-decoration: underline 2px var(--signal);
+    text-underline-offset: 6px;
+  }
+
+  @media (min-width: 1900px) {
+    main {
+      font-size: 20px;
+    }
+  }
+</style>

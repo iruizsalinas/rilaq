@@ -1,0 +1,47 @@
+---
+import { previewFile } from '../lib/urls.js';
+
+const { gun, eager } = Astro.props;
+const { width, height, middle } = gun.view;
+const [x, y] = middle;
+---
+
+<div class="slot">
+  <div class="frame" style={{ '--ratio': width / height, '--x': x, '--y': y }}>
+    <img
+      src={previewFile(gun.name, 'jpg')}
+      width={width}
+      height={height}
+      alt=""
+      draggable="false"
+      decoding={eager ? 'sync' : 'async'}
+      loading={eager ? 'eager' : 'lazy'}
+    />
+  </div>
+</div>
+
+<script>
+  import '../client/appear.js';
+</script>
+
+<style>
+  /* A tall picture reaches out of its slot and must not cover the words around it. */
+  .slot {
+    z-index: -1;
+    aspect-ratio: 1.85;
+    position: relative;
+    pointer-events: none;
+  }
+  /* The middle of the gun, not of its picture, stands in the middle of the slot. */
+  .frame {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: min(110%, 62.7% * var(--ratio));
+    aspect-ratio: var(--ratio);
+    translate: calc(var(--x) * -100%) calc(var(--y) * -100%);
+  }
+  img {
+    height: 100%;
+  }
+</style>

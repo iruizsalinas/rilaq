@@ -1,0 +1,48 @@
+---
+import { render } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import DocsMenu from '../components/DocsMenu.astro';
+import { getDocs } from '../lib/docs.js';
+import '../styles/prose.css';
+
+export async function getStaticPaths() {
+  const pages = await getDocs();
+  return pages.map(entry => ({ params: { page: entry.path.slice(1) }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, description } = entry.data;
+---
+
+<Page title={title} description={description}>
+  <main>
+    <DocsMenu />
+    <article class="prose">
+      <h1>{title}</h1>
+      <Content />
+    </article>
+  </main>
+</Page>
+
+<style>
+  main {
+    margin: clamp(30px, 4vw, 90px) var(--gutter) 8vw;
+    display: grid;
+    grid-template-columns: clamp(150px, 15vw, 300px) minmax(0, 50em);
+    column-gap: 5vw;
+    font-size: 16px;
+  }
+
+  @media (min-width: 1900px) {
+    main {
+      font-size: 19px;
+    }
+  }
+  @media (max-width: 760px) {
+    main {
+      display: block;
+      font-size: 15px;
+    }
+  }
+</style>

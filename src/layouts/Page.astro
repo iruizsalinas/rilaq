@@ -1,0 +1,50 @@
+---
+import font from '../assets/rilaq.woff2?url';
+import '../styles/base.css';
+import Header from '../components/Header.astro';
+import { modelFile } from '../lib/urls.js';
+
+const { title, description, gun, path = Astro.url.pathname } = Astro.props;
+const canonical = path && new URL(path.replace(/(.)\/$/, '$1'), Astro.site);
+const picture = new URL(modelFile(gun?.name ?? 'ak-47', 'jpg'), Astro.site);
+// The browser may fetch the page of a gun when the pointer rests on its link.
+const speculation = {
+  prefetch: [{ where: { selector_matches: '.gun, [rel=prev], [rel=next]' }, eagerness: 'moderate' }],
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | rilaq</title>
+    <meta name="description" content={description} />
+    {canonical ? (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="rilaq" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:image" content={picture} />
+        <meta property="og:image:alt" content={gun?.title ?? 'AK-47 Assault Rifle'} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href={font} as="font" type="font/woff2" crossorigin />
+    <script is:inline type="speculationrules" set:html={JSON.stringify(speculation)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <Header gun={gun}>
+      <slot name="side" slot="side" />
+    </Header>
+    <slot />
+  </body>
+</html>

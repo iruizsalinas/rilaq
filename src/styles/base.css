@@ -1,0 +1,107 @@
+@font-face {
+  font-family: Rilaq;
+  src: url('../assets/rilaq.woff2') format('woff2');
+  font-weight: 400 800;
+  /* Another font first would make the text jump. */
+  font-display: block;
+}
+
+:root {
+  --paper: #e4e4e2;
+  --ink: #151515;
+  --signal: #e8451c;
+  --mute: #555552;
+  --line: #c4c4c1;
+  --key: #d6d6d3;
+  --bar: #7d7d7a;
+  --gutter: clamp(20px, 3.2vw, 82px);
+  --edge: clamp(10px, 2.2vh, 32px);
+  --head: calc(var(--edge) + 52px);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Rilaq, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.015em;
+  scrollbar-gutter: stable;
+}
+@media (max-width: 760px) {
+  :root {
+    font-size: 14px;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+/* Phones keep their own bars, which take no room. */
+@media (pointer: fine) {
+  ::-webkit-scrollbar {
+    width: 15px;
+    height: 12px;
+  }
+  /* Safari puts white behind it. */
+  body::-webkit-scrollbar {
+    background: var(--paper);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--bar) content-box;
+    /* Leaves a wide strip to grab around a narrow bar. */
+    border: 4px solid transparent;
+  }
+  ::-webkit-scrollbar-thumb:hover,
+  ::-webkit-scrollbar-thumb:active {
+    background-color: var(--ink);
+  }
+}
+/* Firefox can only change the colors. In other browsers this would undo the rules above. */
+@supports not selector(::-webkit-scrollbar) {
+  :root {
+    scrollbar-color: var(--bar) transparent;
+  }
+}
+/* Keeps the pictures that lie behind the words above the page. */
+main {
+  isolation: isolate;
+}
+body,
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+a,
+button {
+  color: inherit;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+img,
+canvas {
+  display: block;
+  width: 100%;
+  user-select: none;
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+}
+
+.title {
+  font-size: clamp(25px, 1.8vw, 46px);
+  font-weight: 720;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+}

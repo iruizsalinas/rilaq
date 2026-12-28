@@ -1,0 +1,170 @@
+---
+import { keysOf } from '../lib/clips.js';
+import Download from './Download.astro';
+
+const { gun } = Astro.props;
+const { title, note, view, clips } = gun;
+const facts = {
+  Triangles: gun.triangles.toLocaleString('en-US'),
+  Textures: `${gun.texture_px} x ${gun.texture_px}`,
+  Animations: clips.length,
+  Sockets: gun.sockets.length,
+  Length: `${+(view.length_m * 100).toFixed(1)} cm`,
+  'File size': gun.size,
+};
+---
+
+<div class="info">
+  <div class="summary">
+    <h1>{title}</h1>
+    {note && <p>{note}</p>}
+    <p>Free for personal and commercial games.</p>
+  </div>
+  <dl>
+    {Object.entries(facts).map(([name, value]) => (
+      <div>
+        <dt>{name}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))}
+  </dl>
+  <section class="animations">
+    <h2>Play animations</h2>
+    <div class="clips">
+      {keysOf(gun).map(({ clip, label, far, tall }) => (
+        <button data-clip={clip} data-far={far} data-tall={tall}>
+          {label}
+        </button>
+      ))}
+    </div>
+  </section>
+  <div>
+    <Download gun={gun} />
+    <p>
+      By downloading, you accept the <a href="/license">license</a>.
+    </p>
+  </div>
+</div>
+
+<style>
+  .info {
+    position: relative;
+    align-self: start;
+    display: grid;
+    gap: clamp(20px, 1.6vw, 40px);
+    padding: clamp(12px, 18svh - 130px, 200px) 0 24px;
+  }
+  h1 {
+    font-size: clamp(24px, 1.9vw, 46px);
+    font-weight: 720;
+    letter-spacing: -0.045em;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  h2 {
+    font-size: 15px;
+    font-weight: 680;
+  }
+  p,
+  dt {
+    color: var(--mute);
+    font-size: 13px;
+  }
+  p {
+    margin-top: 8px;
+  }
+  p a {
+    padding: 5px 0;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    outline-offset: 1px;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: 16px 12px;
+  }
+  dd {
+    font-weight: 620;
+    margin-top: 2px;
+  }
+  .clips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+  button {
+    min-height: 30px;
+    padding: 0 10px;
+    background: var(--key);
+    border-radius: 4px;
+    font-size: 14px;
+    transition: background 0.2s;
+  }
+  @media (hover: hover) {
+    button:hover:enabled {
+      background: var(--line);
+    }
+  }
+  button:focus-visible {
+    outline-offset: 1px;
+  }
+  @media (forced-colors: active) {
+    button[aria-pressed='true'] {
+      text-decoration: underline 2px;
+      text-underline-offset: 3px;
+    }
+    button:not(:focus-visible) {
+      outline: 1px solid;
+    }
+  }
+  button[aria-pressed='true']:enabled {
+    background: var(--signal);
+  }
+  button:disabled {
+    color: var(--mute);
+    cursor: default;
+  }
+
+  @media (scripting: none) {
+    .animations {
+      display: none;
+    }
+  }
+  @media (min-width: 1900px) {
+    .info {
+      font-size: 18px;
+    }
+    h2 {
+      font-size: 18px;
+    }
+    p,
+    dt,
+    button {
+      font-size: 16px;
+    }
+    .clips {
+      gap: 8px;
+    }
+    button {
+      min-height: 36px;
+      padding: 0 13px;
+    }
+  }
+  @media (max-width: 900px) {
+    .info {
+      margin: 0 var(--gutter);
+      padding: 8px 0 24px;
+    }
+    .clips {
+      gap: 8px;
+    }
+    button {
+      min-height: 42px;
+      padding: 0 13px;
+    }
+  }
+</style>

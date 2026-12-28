@@ -1,0 +1,54 @@
+---
+import DocsLinks from './DocsLinks.astro';
+---
+
+<nav aria-label="Docs">
+  <DocsLinks />
+</nav>
+
+<style>
+  nav {
+    position: sticky;
+    top: 30px;
+    align-self: start;
+    display: grid;
+    gap: 26px;
+  }
+  /* The last links need to scroll into view when the menu is taller than the window. */
+  nav :global(a) {
+    scroll-margin-block: 8px;
+  }
+  @media (max-height: 500px) {
+    nav {
+      position: static;
+    }
+  }
+  @media (max-width: 760px) {
+    nav {
+      position: static;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 18px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 14px;
+    }
+    nav :global(div) {
+      display: contents;
+    }
+    nav :global(strong) {
+      display: none;
+    }
+    nav :global(a) {
+      padding: 9px 0;
+    }
+  }
+  /* The menu of the header has these links. */
+  @supports selector(:popover-open) {
+    @media (max-width: 760px) and (scripting: enabled) {
+      nav {
+        display: none;
+      }
+    }
+  }
+</style>

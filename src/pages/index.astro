@@ -1,0 +1,106 @@
+---
+import Page from '../layouts/Page.astro';
+import Filters from '../components/Filters.astro';
+import Gun from '../components/Gun.astro';
+import Landing from '../components/Landing.astro';
+import Search from '../components/Search.astro';
+import { guns } from '../lib/guns.js';
+
+const FIRST_ROWS = 12;
+// The same page is at /models. Search engines get one address for both.
+const path = '/';
+---
+
+<Page
+  path={path}
+  title="Free gun models for games"
+  description="Free animated GLB gun models with 4K textures for personal and commercial games."
+>
+  <script slot="head" is:inline>
+    // Back to a filtered catalogue: do not show every gun first.
+    const { type = 'all', search } = history.state ?? {};
+    if (search || type !== 'all') document.documentElement.classList.add('filtering');
+  </script>
+  <main>
+    <h1>Free gun models for games</h1>
+    <div class="tools">
+      <Filters />
+      <Search />
+    </div>
+    <p role="status"></p>
+    <div class="guns">
+      {guns.map((gun, i) => (
+        <Gun
+          gun={gun}
+          eager={i < FIRST_ROWS}
+          id={gun.name}
+          data-category={gun.category}
+          data-title={gun.title}
+        />
+      ))}
+    </div>
+  </main>
+  <Landing />
+  <script>
+    import '../client/catalogue.js';
+  </script>
+</Page>
+
+<style>
+  main {
+    overflow-x: clip;
+    padding: clamp(24px, 2.6vw, 64px) var(--gutter) 8vw;
+  }
+  .tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: clamp(32px, 3.6vw, 90px);
+  }
+  /* The search field says the same; this one is for screen readers and search engines. */
+  h1 {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  [role='status'] {
+    text-align: center;
+  }
+  .guns {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(50px, 5vw, 128px) 2.7vw;
+  }
+  /* Ends by itself if the script never comes. */
+  :global(.filtering) .guns {
+    animation: wait 2s;
+  }
+  @keyframes wait {
+    from,
+    to {
+      visibility: hidden;
+    }
+  }
+  .guns > :global(*) {
+    scroll-margin: 26vh;
+  }
+
+  @media (max-width: 1120px) {
+    .guns {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 760px) {
+    .tools {
+      flex-direction: column-reverse;
+      align-items: stretch;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+    .guns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11vw 4vw;
+    }
+  }
+</style>

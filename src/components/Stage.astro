@@ -1,0 +1,153 @@
+---
+import { readFileSync, statSync } from 'node:fs';
+import '../styles/stage.css';
+import { megabytes } from '../lib/guns.js';
+import { previewFile } from '../lib/urls.js';
+
+const { gun } = Astro.props;
+const { name, title, view, light = 1 } = gun;
+const { size } = statSync(`public${previewFile(name, 'glb')}`);
+// Inside the page: a gun that lands must not disappear while its picture is requested again.
+const picture = readFileSync(`public${previewFile(name, 'jpg')}`, 'base64');
+---
+
+<div class="view">
+  <div class="stage" data-name={name} data-size={size} data-light={light} data-view={JSON.stringify(view)}>
+    <div class="scene">
+      <div class="picture" style={`--ratio:${view.width / view.height}`}>
+        <img
+          id="picture"
+          src={`data:image/jpeg;base64,${picture}`}
+          width={view.width}
+          height={view.height}
+          alt={title}
+          draggable="false"
+        />
+      </div>
+    </div>
+    <div class="status">
+      <button class="load" hidden>
+        Load 3D model ({megabytes(size)})
+      </button>
+      <span role="status" tabindex="-1"></span>
+    </div>
+  </div>
+</div>
+
+<style>
+  .stage {
+    user-select: none;
+  }
+  .stage:has(:focus-visible) {
+    outline: 2px solid;
+    outline-offset: -3px;
+  }
+  .loading {
+    cursor: progress;
+  }
+  /* Match the landing frame even when the smaller JPEG has rounded dimensions. */
+  .picture img {
+    height: 100%;
+  }
+
+  /* Inside the picture, so that both leave the page as one. */
+  .picture :global(canvas) {
+    mask-image:
+      linear-gradient(transparent, #000 9%, #000 91%, transparent),
+      linear-gradient(90deg, #000 94%, transparent);
+    mask-composite: intersect;
+    width: 104cqw;
+    height: 100cqh;
+    position: absolute;
+    left: calc(50% - 53cqw);
+    top: calc(50% - 50cqh);
+    touch-action: none;
+    cursor: grab;
+    opacity: 0;
+  }
+  .picture :global(canvas:active) {
+    cursor: grabbing;
+  }
+  .picture :global(canvas:focus-visible) {
+    outline: none;
+  }
+
+  .live img {
+    visibility: hidden;
+  }
+  .live :global(canvas) {
+    opacity: 1;
+  }
+  @media (forced-colors: active) {
+    /* Keep the transparent canvas on the same background as the JPEG. */
+    .scene {
+      forced-color-adjust: none;
+      background: var(--paper);
+    }
+    .stage:has(:focus-visible) {
+      outline-offset: 0;
+    }
+  }
+
+  .status {
+    position: absolute;
+    inset: auto 0 0;
+    text-align: center;
+    font-size: 13px;
+    color: var(--mute);
+    line-height: 44px;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .live.used .status {
+    opacity: 0;
+  }
+  .load {
+    pointer-events: auto;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  /* The line fills with the download, and its end with the model itself. It stays away when that is quick. */
+  .status::before,
+  .status::after {
+    content: '';
+    position: absolute;
+    left: calc(50% - 70px);
+    bottom: 2px;
+    width: 140px;
+    height: 2px;
+    background: var(--line);
+    opacity: 0;
+    transition:
+      opacity 0.3s,
+      transform 0.4s ease-out;
+  }
+  .status::after {
+    background: var(--signal);
+    transform: scaleX(calc(var(--loaded, 0) * 0.9));
+    transform-origin: left;
+  }
+  .loading .status::before,
+  .loading .status::after {
+    opacity: 1;
+    transition-delay: 0.3s, 0s;
+  }
+  .live .status::after {
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .live:not(.moving) img {
+      transition: visibility 0s 0.4s;
+    }
+    .live:not(.moving) :global(canvas) {
+      transition: opacity 0.4s;
+    }
+  }
+  @media (min-width: 1900px) {
+    .status {
+      font-size: 16px;
+    }
+  }
+</style>

@@ -1,0 +1,120 @@
+<label class="search">
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2.2"
+    width="18"
+    height="18"
+    aria-hidden="true"
+  >
+    <circle cx="10" cy="10" r="7" />
+    <path d="m15 15 6 6" />
+  </svg>
+  <input
+    type="search"
+    name="search"
+    aria-label="Search guns"
+    placeholder="Search free gun models for games"
+    autocomplete="off"
+    spellcheck="false"
+  />
+</label>
+
+<style>
+  .search {
+    min-height: 44px;
+    font-size: 17px;
+    position: relative;
+    color: var(--mute);
+    transition: color 0.2s;
+    cursor: text;
+    display: flex;
+    align-items: center;
+  }
+  .search:is(:hover, :focus-within) {
+    color: var(--ink);
+  }
+  /* As high as the line below a chosen filter: 3px under a line of text. */
+  .search::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 calc(50% - 0.675em - 3px);
+    height: 2px;
+    /* Scaling the line itself would blur it while it moves. */
+    background: linear-gradient(var(--signal) 0 0) no-repeat 0 / 0 100%;
+    transition: background-size 0.42s cubic-bezier(0.3, 0.75, 0.15, 1);
+  }
+  .search:focus-within::after {
+    background-size: 100% 100%;
+  }
+  /* It lies on the field: a click on it would otherwise take the focus away for a moment. */
+  svg {
+    position: absolute;
+    pointer-events: none;
+  }
+  input {
+    font: inherit;
+    letter-spacing: -0.015em;
+    color: inherit;
+    background: none;
+    border: none;
+    /* As wide as the words in it, so that they end at the margin. */
+    width: calc(15.7em + 27px);
+    align-self: stretch;
+    padding: 0 0 0 27px;
+  }
+  input:focus-visible {
+    /* Seen only in the high contrast mode of the system. */
+    outline-color: transparent;
+  }
+  input::placeholder {
+    color: inherit;
+    font-weight: 600;
+    opacity: 1;
+  }
+  input::-webkit-search-cancel-button {
+    filter: grayscale(1) brightness(0.2);
+  }
+  input:placeholder-shown::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  @media (scripting: none) {
+    .search {
+      display: none;
+    }
+  }
+  @media (min-width: 1900px) {
+    .search {
+      font-size: 21px;
+    }
+  }
+  @media (max-width: 900px) {
+    .search {
+      font-size: 15px;
+    }
+  }
+  @media (max-width: 760px) {
+    .search {
+      border-bottom: 1px solid #b5b5b2;
+    }
+    .search::after {
+      bottom: -1px;
+    }
+    input {
+      flex: 1;
+      font-size: 16px;
+    }
+  }
+  @media (max-width: 335px) {
+    input::placeholder {
+      font-size: 15px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .search::after {
+      transition: none;
+    }
+  }
+</style>

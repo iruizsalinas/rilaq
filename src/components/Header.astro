@@ -1,0 +1,303 @@
+---
+import { isCatalogue } from '../lib/urls.js';
+import DocsLinks from './DocsLinks.astro';
+import Logo from './Logo.astro';
+
+const { gun } = Astro.props;
+const { pathname } = Astro.url;
+const inDocs = ['/docs', '/license', '/privacy'].some(path => pathname.startsWith(path));
+---
+
+<header>
+  <a class="brand" href="/">
+    <Logo />
+  </a>
+  <button class="menu" popovertarget="menu" aria-label="Menu"></button>
+  <nav id="menu" aria-label="Main" popover>
+    <a
+      class="catalogue"
+      href={gun ? `/models#${gun.name}` : '/models'}
+      aria-current={isCatalogue(pathname) ? 'page' : gun && 'true'}
+    >
+      Models
+    </a>
+    <a class="docs" href="/docs" aria-current={inDocs ? 'page' : undefined}>
+      Docs
+    </a>
+    <details open={inDocs}>
+      <summary>Docs</summary>
+      <div class="pages">
+        <DocsLinks />
+      </div>
+    </details>
+    <a href="/changelog" aria-current={pathname.startsWith('/changelog') ? 'page' : undefined}>
+      Changelog
+    </a>
+    <a href="https://github.com/iruizsalinas/rilaq" target="_blank">
+      GitHub
+    </a>
+  </nav>
+  <div class="side">
+    <slot name="side" />
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector('#menu');
+  const close = () => menu.hidePopover?.();
+  menu.addEventListener('beforetoggle', e => {
+    const open = e.newState === 'open';
+    document.querySelector('main').inert = open;
+    // The header can already be partway off the screen.
+    if (open) menu.style.setProperty('--scroll', `${scrollY}px`);
+  });
+  // A link may stay on this page, and a page that comes back must not show its old menu.
+  menu.addEventListener('click', e => e.target.closest('a') && close());
+  addEventListener('pagehide', () => {
+    if (!menu.hidePopover) return;
+    close();
+    // Otherwise the fade and the cross resume on Back or Forward.
+    for (const animation of menu.parentElement.getAnimations({ subtree: true })) animation.finish();
+  });
+  matchMedia('(max-width: 760px)').addEventListener('change', close);
+</script>
+
+<style>
+  header,
+  header :global(:is(nav, div, a)) {
+    display: flex;
+    align-items: center;
+  }
+  header {
+    --name: 34px;
+    min-height: var(--head);
+    margin: 0 var(--gutter);
+    padding-top: var(--edge);
+    font-size: 16px;
+  }
+  .brand {
+    display: block;
+    font-size: var(--name);
+    line-height: 52px;
+    margin-right: clamp(26px, 3vw, 72px);
+  }
+  /* Drawn with 1000 units to the em, 192 of them below the line of the text. */
+  .brand :global(svg) {
+    height: 0.917em;
+    vertical-align: -0.192em;
+  }
+  /* Centred text would stand higher than the larger name: this puts both on one line. */
+  nav,
+  .side,
+  .menu {
+    gap: clamp(18px, 1.7vw, 40px);
+    position: relative;
+    top: calc((var(--name) - 1em) / 3);
+  }
+  /* The tip of the r runs back and forth once, like the slide of a pistol. */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .brand :global(path:last-child) {
+      /* An unseen border, so that the browser also clears the edge of the place it leaves. */
+      stroke: transparent;
+      stroke-width: 60px;
+    }
+    .brand:is(:hover, :focus-visible) :global(path:last-child) {
+      animation: slide 0.34s;
+    }
+  }
+  @keyframes slide {
+    0% {
+      animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1);
+    }
+    35% {
+      /* As far as the tip is wide. */
+      translate: -164px;
+      animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+    }
+  }
+  .side {
+    margin-left: auto;
+  }
+  /* On large screens the menu is a part of the header. */
+  nav {
+    margin: 0;
+    border: none;
+    padding: 0;
+    inset: auto;
+    top: calc((var(--name) - 1em) / 3);
+    overflow: visible;
+    color: inherit;
+    background: none;
+  }
+  .menu,
+  details {
+    display: none;
+  }
+  :is(nav, .side) :global(a) {
+    min-height: 44px;
+    gap: 9px;
+    font-weight: 600;
+    color: var(--mute);
+    transition: color 0.2s;
+  }
+  header :global(a:is(:hover, [aria-current])) {
+    color: var(--ink);
+  }
+
+  @media (max-width: 760px) {
+    header {
+      --name: 30px;
+      font-size: 15px;
+      flex-wrap: wrap;
+    }
+    .side {
+      margin-left: 0;
+    }
+  }
+  /* Without popovers or the script that closes one on rotation, keep the links in the header. */
+  @supports selector(:popover-open) {
+    @media (max-width: 760px) and (scripting: enabled) {
+      .menu {
+        display: block;
+        width: 44px;
+        height: 44px;
+        margin-left: auto;
+        outline-offset: -2px;
+      }
+      /* Two lines, and a cross while the menu is open. */
+      .menu::before,
+      .menu::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        top: 21px;
+        width: 26px;
+        border-top: 2px solid;
+        translate: 0 -4px;
+        transition:
+          translate 0.25s,
+          rotate 0.25s;
+      }
+      .menu::after {
+        translate: 0 4px;
+      }
+      header:has(:popover-open) .menu::before {
+        translate: none;
+        rotate: 45deg;
+      }
+      header:has(:popover-open) .menu::after {
+        translate: none;
+        rotate: -45deg;
+      }
+
+      /* The rest of the screen, below the first line of the header. */
+      #menu {
+        position: absolute;
+        inset: var(--head) 0 auto;
+        width: auto;
+        height: calc(100dvh - var(--head) + var(--scroll, 0px));
+        overflow-y: auto;
+        padding: 5vh var(--gutter);
+        flex-direction: column;
+        align-items: start;
+        gap: 6px;
+        background: var(--paper);
+        opacity: 0;
+        transition:
+          opacity 0.2s,
+          display 0.2s allow-discrete,
+          overlay 0.2s allow-discrete;
+      }
+      #menu:not(:popover-open) {
+        display: none;
+      }
+      #menu:popover-open {
+        opacity: 1;
+      }
+      @starting-style {
+        #menu:popover-open {
+          opacity: 0;
+        }
+      }
+      #menu > a,
+      summary {
+        min-height: 60px;
+        font-size: 36px;
+        font-weight: 720;
+        letter-spacing: -0.05em;
+        color: var(--ink);
+      }
+      #menu > a[aria-current] {
+        text-decoration: underline 3px var(--signal);
+        text-underline-offset: 8px;
+      }
+
+      /* The pages of the docs fold out in place of the link. */
+      #menu > .docs {
+        display: none;
+      }
+      details {
+        display: block;
+        align-self: stretch;
+        interpolate-size: allow-keywords;
+      }
+      summary {
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+      }
+      summary::-webkit-details-marker {
+        display: none;
+      }
+      details::details-content {
+        height: 0;
+        overflow: clip;
+        transition:
+          height 0.3s,
+          content-visibility 0.3s allow-discrete;
+      }
+      details[open]::details-content {
+        height: auto;
+      }
+      .pages {
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: start;
+        align-items: start;
+        gap: 14px clamp(20px, 12vw, 56px);
+        padding: 8px 0 20px;
+        font-size: 16px;
+      }
+      .pages :global(div) {
+        display: block;
+      }
+      /* The longest group stands beside the two short ones. */
+      .pages :global(div:nth-child(2)) {
+        grid-area: 1 / 2 / 3;
+      }
+      .pages :global(a) {
+        display: flex;
+        min-height: 42px;
+        padding: 4px 0;
+      }
+      :global(:root:has(#menu:popover-open)) {
+        overflow: hidden;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .menu::before,
+    .menu::after,
+    #menu,
+    details::details-content {
+      transition: none;
+    }
+  }
+  @media (min-width: 1900px) {
+    header {
+      --name: 40px;
+      font-size: 19px;
+    }
+  }
+</style>

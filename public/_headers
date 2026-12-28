@@ -1,0 +1,6 @@
+/models/*
+  Access-Control-Allow-Origin: *
+/models.json
+  Access-Control-Allow-Origin: *
+/previews/*
+  Access-Control-Allow-Origin: *

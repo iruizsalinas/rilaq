@@ -1,0 +1,39 @@
+---
+import Arrow from './Arrow.astro';
+import { gunPage } from '../lib/urls.js';
+
+const { previous, next } = Astro.props;
+---
+
+<a href={gunPage(previous.name)} rel="prev" aria-label={`Previous gun, ${previous.title}`}>
+  <Arrow back />
+  <span>{previous.short}</span>
+</a>
+<a href={gunPage(next.name)} rel="next" aria-label={`Next gun, ${next.title}`}>
+  <span>{next.short}</span>
+  <Arrow />
+</a>
+
+<style>
+  /* The similar guns below do the same on a phone. */
+  @media (max-width: 760px) {
+    :global(header .side) a {
+      display: none;
+    }
+  }
+  @media (min-width: 761px) and (max-width: 900px) {
+    :global(.side) {
+      gap: 2px;
+    }
+    span {
+      display: none;
+    }
+    a {
+      width: 44px;
+      justify-content: center;
+    }
+    [rel='next'] {
+      margin-right: -9px;
+    }
+  }
+</style>
