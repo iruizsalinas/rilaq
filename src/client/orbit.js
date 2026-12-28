@@ -22,6 +22,7 @@ export function createOrbit(canvas, view, reduced, wake) {
   let pitch = 0;
   let zoom = 1;
   let room = 0;
+  let roomSeconds = ROOM_SECONDS;
   let lastMove;
   let untouched = true;
   let swing = null;
@@ -68,6 +69,7 @@ export function createOrbit(canvas, view, reduced, wake) {
   // Moves the gun down and back while a part swings far above it.
   function makeRoom(tall) {
     room = tall ? 1 : 0;
+    if (tall) roomSeconds = ROOM_SECONDS;
   }
   function reset() {
     swing = null;
@@ -78,6 +80,8 @@ export function createOrbit(canvas, view, reduced, wake) {
     pitch = 0;
     zoom = 1;
     room = 0;
+    // The trip back to the catalog starts 0.3 s later.
+    roomSeconds = 0.25;
     stop();
     wake();
   }
@@ -201,7 +205,7 @@ export function createOrbit(canvas, view, reduced, wake) {
     else view.yaw = follow(view.yaw, yaw);
     view.pitch = follow(view.pitch, pitch);
     view.zoom = follow(view.zoom, zoom);
-    const step = reduced.matches ? 1 : dt / ROOM_SECONDS;
+    const step = reduced.matches ? 1 : dt / roomSeconds;
     view.room += clamp(room - view.room, -step, step);
     return moving || Boolean(swing) || view.room !== room;
   }

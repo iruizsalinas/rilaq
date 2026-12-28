@@ -57,7 +57,7 @@ export async function createViewer(stage, options) {
   const gl = canvas.getContext('webgl2', { alpha: true, antialias: true });
   if (!gl) throw new Error('WebGL 2 is not available');
   const maxSide = gl.getParameter(gl.MAX_RENDERBUFFER_SIZE);
-  let observer, frame, pending, resume, last, lastBox;
+  let observer, frame, pending, resume, last, lastBox, tall, folded;
   canvas.addEventListener('webglcontextlost', onLost);
   signal.addEventListener('abort', () => {
     observer?.disconnect();
@@ -117,7 +117,9 @@ export async function createViewer(stage, options) {
     const dt = Math.max(0, time - last) / 1000;
     last = time;
     const playing = player.update(dt, orbit.swinging());
-    if (!playing) orbit.makeRoom(false);
+    // A folded stock stays up until the next clip swings it back.
+    if (!playing && !folded) tall = false;
+    if (!tall && !player.gliding()) orbit.makeRoom(false);
     const turning = orbit.update(dt);
     render();
     frame = playing || turning ? requestAnimationFrame(draw) : null;
@@ -143,9 +145,11 @@ export async function createViewer(stage, options) {
     render();
   }
 
-  function play(clip, far, tall) {
+  function play(clip, far, high) {
     player.play(clip, orbit.face(far));
-    orbit.makeRoom(tall);
+    orbit.makeRoom(high || tall);
+    tall = high;
+    folded = clip.endsWith('_fold');
     // A pending frame can include a long pause before the button was pressed.
     wake(true);
   }

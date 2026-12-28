@@ -35,10 +35,10 @@ export function createCamera({ camera, turn, center, middle, fov_x }) {
   function update() {
     const { yaw, pitch, zoom, room } = orbit;
     const eased = room * room * (3 - 2 * room);
-    const size = zoom * (1 - 0.15 * eased);
+    const size = zoom * (1 - 0.22 * eased);
     projection[0] = width * size;
     projection[5] = height * size;
-    projection[9] = drop + 0.44 * eased;
+    projection[9] = drop + 0.48 * eased;
     const cy = Math.cos(yaw);
     const sy = Math.sin(yaw);
     const cp = Math.cos(pitch);

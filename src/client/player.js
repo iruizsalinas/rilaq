@@ -70,5 +70,5 @@ export function createPlayer({ nodes, animations }, onEnd) {
   }
 
   start('idle');
-  return { play, update };
+  return { play, update, gliding: () => Boolean(glide) };
 }
