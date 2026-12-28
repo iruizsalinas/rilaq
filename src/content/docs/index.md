@@ -17,6 +17,17 @@ Every gun is one GLB file with its textures, moving parts and animations inside.
 | [Web pages](/docs/web) | three.js, Babylon.js or model-viewer |
 | [Other engines](/docs/other) | Bevy and anything else with glTF |
 
+## From the command line
+
+With [Node.js](https://nodejs.org) 22 or later you can also find and download models from a terminal:
+
+```sh
+npx rilaq list
+npx rilaq download ak-47
+```
+
+[See all options](https://www.npmjs.com/package/rilaq) on npm.
+
 ## For AI agents
 
 Give your agent [rilaq.com/llms.txt](/llms.txt). It is one text file with the list of models and all of these docs.
