@@ -26,7 +26,15 @@ npx rilaq list
 npx rilaq download ak-47
 ```
 
-[See all options](https://www.npmjs.com/package/rilaq) on npm.
+Or with [Python](https://www.python.org) 3.10 or later:
+
+```sh
+pip install rilaq
+rilaq list
+rilaq download ak-47
+```
+
+See all options on [npm](https://www.npmjs.com/package/rilaq) or [PyPI](https://pypi.org/project/rilaq/).
 
 ## For AI agents
 
