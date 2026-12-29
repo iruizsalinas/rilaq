@@ -1,0 +1,20 @@
+[build-system]
+requires = ["flit_core>=3.12,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "rilaq"
+dynamic = ["version"]
+description = "Find and download the free gun models of rilaq.com"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["3d-models", "game-assets", "glb", "gltf"]
+
+[project.urls]
+Homepage = "https://rilaq.com"
+Issues = "https://github.com/iruizsalinas/rilaq/issues"
+Source = "https://github.com/iruizsalinas/rilaq/tree/main/cli/pypi"
+
+[project.scripts]
+rilaq = "rilaq:main"

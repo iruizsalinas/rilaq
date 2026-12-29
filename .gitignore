@@ -7,3 +7,4 @@ dist/
 *.log
 public/previews/
 public/models/
+__pycache__/
