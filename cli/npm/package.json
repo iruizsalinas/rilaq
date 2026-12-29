@@ -9,6 +9,11 @@
     "gltf"
   ],
   "homepage": "https://rilaq.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iruizsalinas/rilaq.git",
+    "directory": "cli/npm"
+  },
   "bugs": "https://github.com/iruizsalinas/rilaq/issues",
   "license": "MIT",
   "type": "module",
