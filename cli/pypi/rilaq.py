@@ -8,7 +8,7 @@ from pathlib import Path
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 SITE = "https://rilaq.com"
 HELP = """Free 3D gun models for games from rilaq.com
