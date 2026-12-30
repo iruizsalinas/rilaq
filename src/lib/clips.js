@@ -15,6 +15,7 @@ const FAR_SIDE = {
   m1014: /^(bolt|cartridge|charge|inspect)/,
   'm3-super-90': /^(bolt|cartridge|charge|inspect)/,
   m4a1: /^(cover|fire_auto|forward)/,
+  m7: /^(cover|fire_auto|forward)/,
   mp5: /^fire_auto/,
   mp7: /^fire_auto/,
   'ppsh-41': /^(charge|fire_auto|inspect|safety)/,
