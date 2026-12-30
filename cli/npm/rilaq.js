@@ -6,7 +6,7 @@ import { json } from 'node:stream/consumers';
 import { pipeline } from 'node:stream/promises';
 import { parseArgs } from 'node:util';
 
-const help = `Free gun models for games from rilaq.com
+const help = `Free 3D gun models for games from rilaq.com
 
   rilaq list [word]          Show all models, or those that match a word
   rilaq download <name>...   Download one or more models

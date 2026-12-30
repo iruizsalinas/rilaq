@@ -5,7 +5,7 @@ build-backend = "flit_core.buildapi"
 [project]
 name = "rilaq"
 dynamic = ["version"]
-description = "Find and download the free gun models of rilaq.com"
+description = "Find and download the free 3D gun models of rilaq.com"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "MIT"

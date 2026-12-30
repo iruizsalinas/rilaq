@@ -11,7 +11,7 @@ from urllib.request import Request, urlopen
 __version__ = "0.1.0"
 
 SITE = "https://rilaq.com"
-HELP = """Free gun models for games from rilaq.com
+HELP = """Free 3D gun models for games from rilaq.com
 
   rilaq list [word]          Show all models, or those that match a word
   rilaq download <name>...   Download one or more models

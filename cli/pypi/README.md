@@ -1,6 +1,6 @@
 # rilaq
 
-Find and download the free gun models of [rilaq.com](https://rilaq.com) from the command line.
+Find and download the free 3D gun models of [rilaq.com](https://rilaq.com) from the command line.
 You need [Python](https://www.python.org) 3.10 or later.
 
 ```sh
