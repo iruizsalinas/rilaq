@@ -21,7 +21,7 @@ export async function GET({ site }) {
   const docs = await getDocs();
   return new Response(`# rilaq
 
-> Free animated GLB gun models with 4K textures, for personal and commercial games. The models themselves may not be shared or sold.
+> Free animated 3D gun models in GLB with 4K textures, for personal and commercial games. The models themselves may not be shared or sold.
 
 This file holds the list of models and all the docs. The files of a model are at ${absolute('/models/')}<name>/:
 

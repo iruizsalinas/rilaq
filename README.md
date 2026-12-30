@@ -1,6 +1,6 @@
 # rilaq
 
-Free gun models for games, with animations and 4K textures. Get them at [rilaq.com](https://rilaq.com).
+Free 3D gun models for games, with animations and 4K textures. Get them at [rilaq.com](https://rilaq.com).
 
 This is the code of the website and the [CLI](cli). If something is wrong with the site, the CLI or a
 model, or you have an idea, open an issue. The models themselves are not in this repository.
