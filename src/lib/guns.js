@@ -9,6 +9,9 @@ const first = ['ak-47', 'mp5', 'p90', 'spas-12', 'r4-c', 'famas', 'm9', 'vector'
 
 // What the files of the models do not hold. `light` sets the brightness of the 3D view.
 const extras = {
+  acr: {
+    note: 'Not made, licensed or endorsed by the maker of the real rifle or any rights holder.',
+  },
   'c1-smg': { short: 'C1', light: 0.92 },
   'desert-eagle': {
     note: 'Not made, licensed or endorsed by the maker of the real pistol or any rights holder.',
