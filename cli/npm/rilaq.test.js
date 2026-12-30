@@ -9,6 +9,7 @@ import { promisify } from 'node:util';
 
 const cli = join(import.meta.dirname, 'rilaq.js');
 const exec = promisify(execFile);
+const { version } = JSON.parse(fs.readFileSync(join(import.meta.dirname, 'package.json')));
 const models = [
   { name: 'ak-47', title: 'AK-47 Assault Rifle', category: 'rifle', version: 1, bytes: 24638964 },
   {
@@ -50,7 +51,7 @@ async function setup(t, respond) {
 test('help, version and invalid arguments never need the site', async t => {
   const { run, requests } = await setup(t);
   assert.equal((await run()).stdout, (await run('--help')).stdout);
-  assert.equal((await run('--version')).stdout, '0.1.0\n');
+  assert.equal((await run('--version')).stdout, `${version}\n`);
   for (const args of [['list', '--all'], ['delete'], ['download'], ['download', 'ak-47', '--out']]) {
     await assert.rejects(run(...args), { code: 1, stdout: '', stderr: /^[^\n]+\n$/ });
   }
