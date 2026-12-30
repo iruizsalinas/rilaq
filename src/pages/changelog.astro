@@ -21,13 +21,15 @@ const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone:
           <time datetime={data.date.toISOString().slice(0, 10)}>{format.format(data.date)}</time>
         </div>
         <Content />
-        <div class="models">
-          {guns.map(gun => (
-            <Gun gun={gun} eager={i === 0}>
-              {gun.short}
-            </Gun>
-          ))}
-        </div>
+        {guns.length > 0 && (
+          <div class="models">
+            {guns.map(gun => (
+              <Gun gun={gun} eager={i === 0}>
+                {gun.short}
+              </Gun>
+            ))}
+          </div>
+        )}
       </article>
     ))}
   </main>
@@ -50,7 +52,7 @@ const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone:
     clip-path: inset(50%);
   }
   article + article {
-    margin-top: 6vw;
+    margin-top: clamp(40px, 3.2vw, 80px);
   }
   .head {
     display: flex;
@@ -62,6 +64,10 @@ const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone:
   article :global(p) {
     line-height: 1.55;
   }
+  article :global(p a) {
+    text-decoration: underline var(--signal);
+    text-underline-offset: 4px;
+  }
   time {
     color: var(--mute);
   }
@@ -69,7 +75,7 @@ const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone:
     display: grid;
     grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 2.6vw 2vw;
-    margin-top: 3vw;
+    margin-top: 1.6vw;
   }
   .models :global(.caption) {
     margin-top: 6px;
@@ -96,13 +102,10 @@ const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone:
       font-size: 15px;
       margin-top: 18px;
     }
-    article + article {
-      margin-top: 60px;
-    }
     .models {
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 22px 14px;
-      margin-top: 24px;
+      margin-top: 16px;
     }
   }
 </style>
