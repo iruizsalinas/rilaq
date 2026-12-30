@@ -12,6 +12,8 @@ Tested with Godot 4.8. Nothing to install.
 2. Select it in the **FileSystem** dock. In the **Import** dock, set **Animation > FPS** to **120** and click **Reimport**. At the default of 30, the magazine shows the wrong number of rounds.
 3. Drag the file into your scene.
 
+On shotguns, Godot may show the error `Animation name "reload" already exists in library`. You can ignore it: every animation is there.
+
 The muzzle points along +Z, but Godot cameras look along -Z. For a first-person gun, turn it 180 degrees around Y.
 
 ## Play an animation
@@ -33,6 +35,8 @@ To repeat an animation such as `fire_auto`, set its loop mode before you play it
 player.get_animation("fire_auto").loop_mode = Animation.LOOP_LINEAR
 player.play("fire_auto")
 ```
+
+On shotguns, Godot already repeats `reload_loop` because of its name.
 
 ## Show the number of rounds
 

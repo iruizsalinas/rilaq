@@ -6,7 +6,7 @@ group: Engines
 order: 5
 ---
 
-Tested with Unity 6.3 and glTFast 6.15, Unity's own free package for GLB files.
+Tested with Unity 6.3 and glTFast 6.21, Unity's own free package for GLB files.
 
 1. Open **Window > Package Manager**, press **+**, choose **Add package by name** and enter `com.unity.cloud.gltfast`.
 2. Copy the GLB into your **Assets** folder.
