@@ -8,29 +8,34 @@ import { getReleases } from '../lib/releases.js';
 const releases = await Promise.all(
   (await getReleases()).map(async release => ({ ...release, ...(await render(release)) })),
 );
+const days = Map.groupBy(releases, release => release.data.date.toISOString().slice(0, 10));
 const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone: 'UTC' });
 ---
 
 <Page title="Changelog" description="New gun models and updates to the catalog.">
   <main>
     <h1>Changelog</h1>
-    {releases.map(({ Content, data, guns }, i) => (
-      <article>
-        <div class="head">
-          <h2 class="title">{data.title}</h2>
-          <time datetime={data.date.toISOString().slice(0, 10)}>{format.format(data.date)}</time>
+    {[...days].map(([day, entries]) => (
+      <section>
+        <time datetime={day}>{format.format(new Date(day))}</time>
+        <div>
+          {entries.map(({ Content, data, guns }) => (
+            <article>
+              <h2 class="title">{data.title}</h2>
+              <Content />
+              {guns.length > 0 && (
+                <div class:list={['models', { one: guns.length === 1 }]}>
+                  {guns.map(gun => (
+                    <Gun gun={gun} eager={guns.length === 1} aria-label={gun.title}>
+                      {gun.short}
+                    </Gun>
+                  ))}
+                </div>
+              )}
+            </article>
+          ))}
         </div>
-        <Content />
-        {guns.length > 0 && (
-          <div class="models">
-            {guns.map(gun => (
-              <Gun gun={gun} eager={i === 0}>
-                {gun.short}
-              </Gun>
-            ))}
-          </div>
-        )}
-      </article>
+      </section>
     ))}
   </main>
   <Landing />
@@ -51,31 +56,71 @@ const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone:
     position: absolute;
     clip-path: inset(50%);
   }
-  article + article {
-    margin-top: clamp(40px, 3.2vw, 80px);
+  /* A line on the left joins the dates. */
+  section {
+    --row: calc(1.1 * clamp(25px, 1.8vw, 46px));
+    --space: clamp(44px, 3.6vw, 90px);
+    display: grid;
+    grid-template-columns: 9em minmax(0, 1fr);
+    column-gap: 3.5vw;
+    position: relative;
   }
-  .head {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 1em;
-    margin-bottom: 0.7em;
+  section:not(:last-of-type) {
+    padding-bottom: var(--space);
+  }
+  section::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--row) / 2) auto 0 0;
+    border-left: 1px solid var(--bar);
+  }
+  section + section::before {
+    top: 0;
+  }
+  time {
+    position: sticky;
+    top: 30px;
+    align-self: start;
+    padding-left: 30px;
+    line-height: var(--row);
+  }
+  time::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 16px;
+    border-top: 1px solid var(--bar);
+  }
+  article + article {
+    margin-top: var(--space);
+  }
+  .title {
+    margin-bottom: 0.4em;
   }
   article :global(p) {
+    max-width: 50em;
     line-height: 1.55;
   }
   article :global(p a) {
     text-decoration: underline var(--signal);
     text-underline-offset: 4px;
   }
-  time {
-    color: var(--mute);
-  }
   .models {
     display: grid;
-    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 2.6vw 2vw;
     margin-top: 1.6vw;
+  }
+  .models.one {
+    grid-template-columns: minmax(0, 30em);
+  }
+  .one :global(.slot) {
+    aspect-ratio: 2.3;
+  }
+  /* The heading already names a single gun. */
+  .models.one :global(.caption) {
+    display: none;
   }
   .models :global(.caption) {
     margin-top: 6px;
@@ -98,6 +143,20 @@ const format = new Intl.DateTimeFormat('en-US', { dateStyle: 'medium', timeZone:
     }
   }
   @media (max-width: 760px) {
+    section {
+      grid-template-columns: minmax(0, 1fr);
+      padding-left: 22px;
+    }
+    time {
+      position: relative;
+      top: 0;
+      left: -22px;
+      padding-left: 22px;
+      color: var(--mute);
+    }
+    time::before {
+      width: 12px;
+    }
     main {
       font-size: 15px;
       margin-top: 18px;
