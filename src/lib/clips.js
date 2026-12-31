@@ -74,6 +74,7 @@ const ORDER = [
   /^burst/,
   /^sight_raise/,
   /^sight/,
+  /^(front|rear)_/,
   /^aperture/,
   /^stock_(un)?fold/,
   /^stock/,
@@ -95,6 +96,10 @@ const LABELS = {
   fire_single_action: 'Fire, single action',
   fire_pump: 'Fire and pump',
   fire_pump_last: 'Fire and pump, last',
+  front_fold: 'Front sight fold',
+  front_raise: 'Front sight raise',
+  rear_fold: 'Rear sight fold',
+  rear_raise: 'Rear sight raise',
 };
 
 const place = clip => ORDER.findIndex(name => name.test(clip));
