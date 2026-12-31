@@ -37,7 +37,7 @@ function moveTo(box, image) {
 
 function surroundings(gun) {
   const others = document.querySelectorAll(`
-    header .side, .tools, .top:not(.landing), .similar h2, article > :not(.models), .gun
+    header .side, .tools, .top:not(.landing), .similar h2, article > :not(.models), .line, time, .gun
   `);
   return [...others, gun.querySelector('.caption')].filter(
     element => element !== gun && isOnScreen(element.getBoundingClientRect()),
